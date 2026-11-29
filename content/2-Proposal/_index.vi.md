@@ -209,7 +209,7 @@ Phần này đánh giá kiến trúc theo các trụ cột của AWS Well-Archit
 | Phát hiện lỗi | CloudWatch Alarms báo quản trị viên khi Detector hoặc WafSync gặp lỗi, nên lỗi không xảy ra trong im lặng. |
 | Danh sách chặn tự sửa | Khóa tự hết hạn sau 24 giờ nhờ DynamoDB TTL; WafSync dựng lại WAF IP set từ DynamoDB mỗi phút, nên một lần chạy bị lỡ sẽ được lần sau sửa lại. |
 | Dựng lại nhanh | Hạ tầng là mã; máy hỏng được thay bằng cách chạy lại `cdk deploy`. |
-| **Điểm còn thiếu** | Ứng dụng web và SOC Console chạy trên một máy EC2 duy nhất ở một AZ (`ap-southeast-1a`), là điểm lỗi đơn của lớp web. Đây là đánh đổi chấp nhận được để giữ chi phí (khoảng 28–30 USD/tháng). Hướng nâng cấp là ALB với Auto Scaling group trên 2 AZ (khoảng 70 USD/tháng, mục 7). |
+| **Điểm còn thiếu** | Ứng dụng web và SOC Console chạy trên một máy EC2 duy nhất ở một AZ (`ap-southeast-1a`), là điểm lỗi đơn của lớp web. Đây là đánh đổi chấp nhận được để giữ chi phí (khoảng 28–30 USD/tháng). Hướng nâng cấp là ALB với Auto Scaling group trên 2 AZ. |
 
 #### 4.4 Hiệu năng (Performance Efficiency)
 
@@ -291,7 +291,6 @@ Kỳ thực tập kéo dài 12 tuần, từ 14/09/2026 đến 14/12/2026. Dự �
 | Chế độ trực tiếp, máy chạy 24/7 | khoảng 17 |
 | Chế độ trực tiếp, máy chạy 8 giờ/ngày | khoảng 7–8 |
 | **Chế độ edge (CloudFront và WAF), như trong sơ đồ** | **khoảng 28–30** |
-| Thiết kế 2 AZ trong tương lai (ALB + Auto Scaling với ít nhất 2 máy) | khoảng 70 |
 
 #### Chi phí hạ tầng (chế độ edge)
 
@@ -309,16 +308,6 @@ Kỳ thực tập kéo dài 12 tuần, từ 14/09/2026 đến 14/12/2026. Dự �
 | **Tổng** | | **~28–30** |
 
 Phần lớn chi phí đến từ WAF (khoảng 11 USD) và EC2 cùng địa chỉ IPv4 công khai (khoảng 13 USD). Tài khoản hiện chạy gói Free với AWS credit, nên số tiền thực trả trong suốt dự án là 0 USD. Chi phí trợ lý AI (OpenAI) được tính riêng theo token và bị giới hạn ở 30 câu hỏi mỗi người mỗi ngày.
-
-#### Chi phí nâng cấp 2 AZ (chưa triển khai)
-
-| Thêm vào chế độ edge | USD/tháng |
-|---|---|
-| Application Load Balancer (gồm 2 địa chỉ IPv4) | ~26 |
-| Máy EC2 thứ hai + EBS + IPv4 | ~14 |
-| **Tổng** | **~70** |
-
-Tên miền `.net` riêng tốn thêm khoảng 15–17 USD/năm, cộng 0,50 USD/tháng cho hosted zone Route 53; chứng chỉ ACM miễn phí.
 
 #### Rào chắn chống Denial of Wallet
 
@@ -370,7 +359,7 @@ Sau buổi thuyết trình cuối kỳ, `cdk destroy` gỡ mọi khoản phí đ
 | Hạn chế | Giảm thiểu hiện tại | Hướng khắc phục |
 |---|---|---|
 | Chặng CloudFront → EC2 dùng HTTP (chưa có tên miền riêng) | Security group chỉ nhận prefix list + header bí mật ở origin | Tên miền riêng và chứng chỉ để có HTTPS đầu cuối |
-| Ứng dụng web và Console chạy trên một máy EC2 ở một AZ | Phát hiện serverless vẫn chạy; systemd tự khởi động lại; Elastic IP; `cdk deploy` dựng lại | ALB + Auto Scaling trên 2 AZ (≈ 70 USD/tháng) |
+| Ứng dụng web và Console chạy trên một máy EC2 ở một AZ | Phát hiện serverless vẫn chạy; systemd tự khởi động lại; Elastic IP; `cdk deploy` dựng lại | ALB + Auto Scaling trên 2 AZ |
 | Khóa theo IP có thể bị né bằng cách xoay IP, và có thể khóa nhầm người dùng chung NAT | Luật theo tài khoản và toàn hệ thống (chỉ cảnh báo), 2FA, WAF IP reputation list, khóa hết hạn sau 24 h, gỡ khóa một chạm, phiên gắn với IP | Khóa tài khoản khi có `ACCOUNT_UNDER_ATTACK`; WAF CAPTCHA trên trang đăng nhập khi có spike |
 | Bộ lọc SQL injection dựa trên mẫu có thể bỏ sót payload mới | Rule group WAF Known bad inputs, giới hạn tốc độ | Thêm rule set SQLi/OWASP do AWS quản lý |
 | Máy EC2 bị chiếm có thể ghi sự kiện giả vào log group của chính nó | Role đặc quyền tối thiểu, `admin_cidr` không bao giờ bị khóa | Danh tính ghi log riêng / sự kiện có chữ ký |
@@ -389,4 +378,4 @@ Ba điểm yếu quan trọng nhất được ghi lại bằng test `xfail`, nê
 #### Giá trị lâu dài
 
 - Một bản thiết kế SIEM/SOAR chi phí thấp mà doanh nghiệp nhỏ có thể triển khai lại bằng CDK.
-- Bước tiếp theo: thêm tên miền riêng để có HTTPS đầu cuối, mở rộng ra 2 AZ (ALB + Auto Scaling), hỗ trợ giám sát website của chính khách hàng, và hỗ trợ nhiều khách hàng (multi-tenant).
+- Bước tiếp theo: mở rộng ra 2 AZ (ALB + Auto Scaling), hỗ trợ giám sát website của chính khách hàng, và hỗ trợ nhiều khách hàng (multi-tenant).

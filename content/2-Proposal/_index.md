@@ -209,7 +209,7 @@ This section reviews the architecture against the pillars of the AWS Well-Archit
 | Failure detection | CloudWatch Alarms notify the administrator when the Detector or WafSync reports errors, so failures are not silent. |
 | Self-healing blocks | Blocks expire after 24 hours through DynamoDB TTL; WafSync rebuilds the WAF IP set from DynamoDB every minute, so a missed run is corrected by the next one. |
 | Fast rebuild | The infrastructure is code; a failed instance is replaced by running `cdk deploy` again. |
-| **Known gap** | The web app and SOC Console run on a single EC2 instance in one AZ (`ap-southeast-1a`), which is a single point of failure for the web layer. This is an accepted trade-off for cost (about USD 28–30/month). The planned upgrade is an ALB with an Auto Scaling group across 2 AZs (about USD 70/month, section 7). |
+| **Known gap** | The web app and SOC Console run on a single EC2 instance in one AZ (`ap-southeast-1a`), which is a single point of failure for the web layer. This is an accepted trade-off for cost (about USD 28–30/month). The planned upgrade is an ALB with an Auto Scaling group across 2 AZs. |
 
 #### 4.4 Performance Efficiency
 
@@ -291,7 +291,6 @@ Estimates use Singapore (`ap-southeast-1`) list prices (November 2026) at small-
 | Direct mode, instance running 24/7 | about 17 |
 | Direct mode, instance running 8 hours/day | about 7–8 |
 | **Edge mode (CloudFront and WAF), as in the diagram** | **about 28–30** |
-| Future 2-AZ design (ALB + Auto Scaling with at least 2 instances) | about 70 |
 
 #### Infrastructure Costs (edge mode)
 
@@ -309,16 +308,6 @@ Estimates use Singapore (`ap-southeast-1`) list prices (November 2026) at small-
 | **Total** | | **~28–30** |
 
 Most of the cost comes from WAF (about USD 11) and EC2 with its public IPv4 address (about USD 13). The account currently runs on the Free plan with AWS credits, so the actual amount paid during the project is USD 0. AI assistant (OpenAI) usage is billed separately by tokens and is capped at 30 questions per user per day.
-
-#### Cost of the 2-AZ Upgrade (not deployed)
-
-| Added to edge mode | USD/month |
-|---|---|
-| Application Load Balancer (including 2 IPv4 addresses) | ~26 |
-| Second EC2 instance + EBS + IPv4 | ~14 |
-| **Total** | **~70** |
-
-A custom `.net` domain would add about USD 15–17/year, plus USD 0.50/month for a Route 53 hosted zone; the ACM certificate is free.
 
 #### Denial-of-Wallet Guardrails
 
@@ -370,7 +359,7 @@ After the final presentation, `cdk destroy` removes every recurring charge.
 | Limitation | Current mitigation | Planned fix |
 |---|---|---|
 | CloudFront → EC2 hop uses HTTP (no custom domain yet) | Prefix-list-only security group + secret origin header | Custom domain and certificate for end-to-end HTTPS |
-| Web app and Console on one EC2 instance in one AZ | Serverless detection keeps running; systemd restarts; Elastic IP; `cdk deploy` rebuilds | ALB + Auto Scaling across 2 AZs (≈ USD 70/month) |
+| Web app and Console on one EC2 instance in one AZ | Serverless detection keeps running; systemd restarts; Elastic IP; `cdk deploy` rebuilds | ALB + Auto Scaling across 2 AZs |
 | IP-based blocking can be evaded by rotating IPs, and can block users behind the same NAT | Account-level and system-wide rules (alert only), 2FA, WAF IP reputation list, 24 h expiry, one-click unblock, sessions bound to IP | Account lockout on `ACCOUNT_UNDER_ATTACK`; WAF CAPTCHA on login paths during a spike |
 | Pattern-based SQL injection filter can miss new payloads | WAF Known bad inputs rule group, rate limits | Add the AWS managed SQLi/OWASP rule sets |
 | A compromised EC2 instance could write fake events to its own log group | Least-privilege role, `admin_cidr` never blocked | Separate log-writer identity / signed events |
@@ -389,4 +378,4 @@ The three most important known weaknesses are recorded as `xfail` tests, so they
 #### Long-term Value
 
 - A low-cost SIEM/SOAR blueprint that small businesses can redeploy with CDK.
-- Next steps: add a custom domain for end-to-end HTTPS, expand to 2 AZs (ALB + Auto Scaling), support monitoring of customers' own websites, and support multiple tenants.
+- Next steps: expand to 2 AZs (ALB + Auto Scaling), support monitoring of customers' own websites, and support multiple tenants.
