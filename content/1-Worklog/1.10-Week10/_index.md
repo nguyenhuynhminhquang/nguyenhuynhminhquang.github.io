@@ -1,57 +1,40 @@
 ---
 title: "Week 10 Worklog"
 date: 2024-01-01
-weight: 2
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 10 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Understand Generative AI on AWS with Amazon Bedrock.
+* Call foundation models via API and build RAG with Knowledge Bases.
+* Apply Guardrails for safe AI applications.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Learn Amazon Bedrock: <br> &emsp; + Foundation models (Anthropic Claude, Amazon Nova / Titan, Meta Llama, ...) <br> &emsp; + Model access <br> &emsp; + Pricing (on-demand tokens) <br> &emsp; + Playground (chat, text, image) | 11/16/2026 | 11/16/2026 | <https://docs.aws.amazon.com/bedrock/> |
+| 3 | - **Practice:** <br> &emsp; + Enable model access and test prompts in the Playground <br> &emsp; + Prompt engineering: system prompt, temperature, top-p, max tokens <br> &emsp; + Call InvokeModel & Converse API via AWS CLI and SDK (boto3) | 11/17/2026 | 11/17/2026 | <https://docs.aws.amazon.com/bedrock/> |
+| 4 | - Learn & practice Knowledge Bases (RAG): <br> &emsp; + Embeddings & vector store <br> &emsp; + S3 data source & chunking strategies <br> &emsp; + Create a Knowledge Base from documents in S3 <br> &emsp; + Test Retrieve & RetrieveAndGenerate | 11/18/2026 | 11/18/2026 | <https://docs.aws.amazon.com/bedrock/> |
+| 5 | - Learn & practice Bedrock Guardrails: <br> &emsp; + Content filters <br> &emsp; + Denied topics <br> &emsp; + PII detection & masking <br> &emsp; + Apply a guardrail to model calls | 11/19/2026 | 11/20/2026 | <https://docs.aws.amazon.com/bedrock/> |
+| 6 | - **Practice:** <br> &emsp; + Build a simple chatbot backend calling the Converse API, storing chat history in DynamoDB <br> &emsp; + Expose it through API Gateway protected by Cognito <br> &emsp; + Enable model invocation logging to CloudWatch Logs / S3 | 11/20/2026 | 11/20/2026 | <https://docs.aws.amazon.com/bedrock/> |
 
 
 ### Week 10 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Understood Generative AI concepts and the foundation models available on Bedrock.
 
-* Successfully created and configured an AWS Free Tier account.
+* Called models programmatically with InvokeModel and the Converse API (CLI & boto3).
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+* Applied prompt engineering and tuned inference parameters to improve answers.
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+* Built a RAG solution with Bedrock Knowledge Bases using documents stored in S3.
 
-* Used AWS CLI to perform basic operations such as:
+* Made AI responses safer with Guardrails (content filters, denied topics, PII masking).
 
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Integrated Bedrock with previously learned services:
+  * DynamoDB for chat history
+  * API Gateway + Cognito for secure access
+  * CloudWatch for invocation logging

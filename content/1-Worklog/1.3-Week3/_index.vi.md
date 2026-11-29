@@ -1,59 +1,37 @@
 ---
 title: "Worklog Tuần 3"
 date: 2024-01-01
-weight: 1
+weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 3:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Triển khai và vận hành ứng dụng trên EC2 trong VPC tự tạo.
+* Sử dụng IAM Role để các dịch vụ truy cập lẫn nhau mà không cần key dài hạn.
+* Tìm hiểu các tính năng VPC nâng cao: VPC Endpoint và VPC Flow Logs.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Tìm hiểu EC2 nâng cao: <br> &emsp; + User Data <br> &emsp; + Instance Metadata Service (IMDSv2) <br> &emsp; + Launch Template <br> &emsp; + EBS Snapshot & custom AMI | 28/09/2026 | 28/09/2026 | <https://docs.aws.amazon.com/ec2/> |
+| 3 | - **Thực hành:** <br> &emsp; + Tạo Launch Template có User Data cài Nginx <br> &emsp; + Tạo custom AMI từ instance đã cấu hình <br> &emsp; + Tạo EBS snapshot và khôi phục ra volume mới | 29/09/2026 | 29/09/2026 | <https://docs.aws.amazon.com/ec2/> |
+| 4 | - Tìm hiểu IAM Role cho EC2: <br> &emsp; + Instance Profile <br> &emsp; + Trust policy & AssumeRole (STS) <br> - **Thực hành:** <br> &emsp; + Gán IAM Role cho EC2 để gọi AWS API mà không cần Access Key | 30/09/2026 | 30/09/2026 | <https://docs.aws.amazon.com/iam/> |
+| 5 | - Tìm hiểu VPC Endpoint: <br> &emsp; + Gateway Endpoint <br> &emsp; + Interface Endpoint (AWS PrivateLink) <br> - Tìm hiểu VPC Flow Logs và nơi lưu log | 01/10/2026 | 02/10/2026 | <https://docs.aws.amazon.com/vpc/> |
+| 6 | - **Thực hành:** <br> &emsp; + Tạo Gateway Endpoint để private subnet truy cập dịch vụ AWS không qua NAT <br> &emsp; + Bật VPC Flow Logs và đẩy về CloudWatch Logs <br> &emsp; + Đọc Flow Logs để phân tích lưu lượng ACCEPT / REJECT | 02/10/2026 | 02/10/2026 | <https://docs.aws.amazon.com/vpc/> |
 
 
 ### Kết quả đạt được tuần 3:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Tự động hóa cấu hình EC2 bằng User Data và Launch Template.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Tạo được custom AMI và EBS snapshot phục vụ backup và triển khai lại nhanh.
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+* Hiểu cách IAM Role, Instance Profile và STS cấp credential tạm thời:
+  * Không còn hard-code Access Key trên server
+  * Credential tự động xoay vòng qua IMDSv2
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+* Cấu hình VPC Endpoint để lưu lượng tới dịch vụ AWS đi trong mạng AWS và giảm chi phí NAT.
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Bật và phân tích VPC Flow Logs để xử lý sự cố Security Group / NACL.

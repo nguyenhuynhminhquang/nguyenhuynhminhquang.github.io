@@ -1,59 +1,37 @@
 ---
 title: "Worklog Tuần 7"
 date: 2024-01-01
-weight: 1
+weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 7:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Xây dựng, triển khai và quản lý API với Amazon API Gateway.
+* Tích hợp API Gateway với các dịch vụ backend (DynamoDB, EC2) và giám sát API.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Tìm hiểu Amazon API Gateway: <br> &emsp; + REST API, HTTP API và WebSocket API <br> &emsp; + Resource, Method, Stage <br> &emsp; + Các kiểu integration (AWS service, HTTP, Mock, VPC Link) | 26/10/2026 | 26/10/2026 | <https://docs.aws.amazon.com/apigateway/> |
+| 3 | - Tìm hiểu tính năng API Gateway: <br> &emsp; + Mapping template cho request / response <br> &emsp; + CORS <br> &emsp; + Throttling, Usage plan & API Key <br> &emsp; + Caching | 27/10/2026 | 27/10/2026 | <https://docs.aws.amazon.com/apigateway/> |
+| 4 | - **Thực hành:** <br> &emsp; + Tạo REST API tích hợp trực tiếp với DynamoDB (PutItem / Query) <br> &emsp; + Tạo IAM Role cho API Gateway <br> &emsp; + Kiểm thử API bằng Postman / curl | 28/10/2026 | 28/10/2026 | <https://docs.aws.amazon.com/apigateway/> |
+| 5 | - **Thực hành:** <br> &emsp; + Tạo HTTP API kết nối backend trên EC2 private qua VPC Link <br> &emsp; + Deploy ra stage dev & prod <br> &emsp; + Sử dụng stage variable | 29/10/2026 | 30/10/2026 | <https://docs.aws.amazon.com/apigateway/> |
+| 6 | - **Thực hành:** <br> &emsp; + Bật access log & execution log về CloudWatch <br> &emsp; + Phân tích latency và metric 4XX / 5XX <br> &emsp; + Cấu hình throttling và usage plan với API Key | 30/10/2026 | 30/10/2026 | <https://docs.aws.amazon.com/apigateway/> |
 
 
 ### Kết quả đạt được tuần 7:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Hiểu sự khác biệt giữa REST, HTTP và WebSocket API và khi nào dùng loại nào.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Xây dựng API ghi/đọc DynamoDB trực tiếp qua service integration của API Gateway.
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+* Public backend trên EC2 private một cách an toàn qua VPC Link mà không cần public instance.
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+* Quản lý vòng đời API bằng stage và stage variable (dev / prod).
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Bảo vệ và giám sát API:
+  * Throttling & usage plan
+  * Cấu hình CORS
+  * Access log và metric trên CloudWatch

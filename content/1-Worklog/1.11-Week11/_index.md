@@ -1,57 +1,36 @@
 ---
 title: "Week 11 Worklog"
 date: 2024-01-01
-weight: 2
+weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 11 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Build and deploy AI agents in production with Amazon Bedrock AgentCore.
+* Integrate tools, memory, identity and observability for agents.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Learn Amazon Bedrock AgentCore: <br> &emsp; + AgentCore Runtime <br> &emsp; + AgentCore Gateway <br> &emsp; + AgentCore Memory <br> &emsp; + AgentCore Identity <br> &emsp; + AgentCore Observability <br> &emsp; + Built-in tools: Code Interpreter, Browser | 11/23/2026 | 11/23/2026 | <https://docs.aws.amazon.com/bedrock-agentcore/> |
+| 3 | - **Practice:** <br> &emsp; + Build an agent with an open-source framework (Strands Agents) using a Bedrock model <br> &emsp; + Deploy the agent to AgentCore Runtime with the starter toolkit <br> &emsp; + Invoke the agent via AWS CLI / SDK | 11/24/2026 | 11/24/2026 | <https://docs.aws.amazon.com/bedrock-agentcore/> |
+| 4 | - **Practice:** <br> &emsp; + Add AgentCore Memory (short-term & long-term) for multi-turn conversations <br> &emsp; + Use AgentCore Gateway to turn existing APIs (API Gateway / OpenAPI) into MCP tools for the agent | 11/25/2026 | 11/25/2026 | <https://docs.aws.amazon.com/bedrock-agentcore/> |
+| 5 | - **Practice:** <br> &emsp; + Configure AgentCore Identity with Cognito as inbound authorizer (JWT) <br> &emsp; + Configure outbound credentials for the agent to call tools securely <br> &emsp; + Apply least-privilege IAM execution role for the agent | 11/26/2026 | 11/27/2026 | <https://docs.aws.amazon.com/bedrock-agentcore/> |
+| 6 | - **Practice:** <br> &emsp; + Enable AgentCore Observability: traces, metrics and logs in CloudWatch (GenAI Observability) <br> &emsp; + Debug agent tool calls and optimize latency / token cost | 11/27/2026 | 11/27/2026 | <https://docs.aws.amazon.com/bedrock-agentcore/> |
 
 
 ### Week 11 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Understood the difference between a simple model call and an agent, and the AgentCore building blocks.
 
-* Successfully created and configured an AWS Free Tier account.
+* Deployed an agent to AgentCore Runtime as a managed, serverless endpoint.
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+* Gave the agent context and abilities:
+  * Short-term & long-term memory
+  * Tools exposed through AgentCore Gateway (MCP)
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+* Secured the agent end-to-end with Cognito (inbound) and AgentCore Identity (outbound).
 
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Monitored and troubleshot the agent with traces and metrics in CloudWatch.

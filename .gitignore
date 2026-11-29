@@ -1,1 +1,7 @@
 public/*
+.hugo_build.lock
+.DS_Store
+
+# Ghi chú cá nhân, không đưa lên repo public
+HUONG-DAN-*.md
+HUONG-DAN-*.docx

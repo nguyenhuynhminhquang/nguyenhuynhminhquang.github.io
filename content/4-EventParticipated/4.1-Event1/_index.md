@@ -6,121 +6,139 @@ chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** into your report, including this warning.
-{{% /notice %}}
+# Summary Report: “AWS Cloud Day Ha Noi Watch Party”
 
-# Summary Report: “GenAI-powered App-DB Modernization workshop”
+**Date & Time:** 09:00, September 29, 2026  
+**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
+**Role:** Attendee
 
 ### Event Objectives
 
-- Share best practices in modern application design
-- Introduce Domain-Driven Design (DDD) and event-driven architecture
-- Provide guidance on selecting the right compute services
-- Present AI tools to support the development lifecycle
+- Watch the live stream of **AWS Cloud and AI Day Hanoi** together with First Cloud AI Journey members
+- Learn how cloud and AI are driving Vietnam's digital transformation
+- Hear real stories from Vietnamese companies building with AWS (banking, healthcare, manufacturing, agriculture)
+- Explore new ways of building software with agentic AI
 
 ### Speakers
 
-- **Jignesh Shah** – Director, Open Source Databases
-- **Erica Liu** – Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** – Assc. Specialist SA, Serverless Amazon Web Services
+- **Representative of the U.S. Government** – Opening remarks on U.S.–Vietnam technology cooperation
+- **AWS leadership** – Opening keynote “How AWS is fueling Vietnam's AI era”
+- **Dr. Jens Lottner** – CEO, Techcombank
+- **G-AsiaPacific** (AWS Partner) – AI stack roadmap session
+
+### Event Agenda
+
+| Time | Session |
+| --- | --- |
+| 09:00 – 10:15 | Opening Keynote |
+| 11:00 – 11:30 | DVT203 (L200) – Building software like never before with agentic AI |
+| 13:10 – 13:40 | DVT209 (L200) – From Sprints to AI-Native Delivery: TCBS' Transformation of SDLC |
+| 13:45 – 14:15 | DVT305 (L300) – AWS Security Agent: Proactive AppSec from Design to Deployment |
+| 15:20 – 15:50 | IND304 (L300) – Tackling Anti-patterns with AI-Driven Development Lifecycle (AI-DLC) |
+| 15:55 – 16:25 | AIM401 (L400) – Supercharging AI Coding with MCP Servers and Your Knowledge Servers |
+| 16:30 – 17:00 | DVT303 (L300) – From Symptom to Source: AI-Driven Root Cause Analysis in Minutes |
 
 ### Key Highlights
 
-#### Identifying the drawbacks of legacy application architecture
+#### Cloud at the heart of Vietnam's digital economy
 
-- Long product release cycles → Lost revenue/missed opportunities  
-- Inefficient operations → Reduced productivity, higher costs  
-- Non-compliance with security regulations → Security breaches, loss of reputation  
+- The United States and Vietnam share a vision of an innovative, prosperous and digital economy. Cloud computing gives businesses the infrastructure to **innovate, scale and compete**, and supports AI, advanced manufacturing, financial services, e-commerce and digital government.
+- AWS supports Vietnamese businesses and invests in digital infrastructure and workforce development:
+  - **Techcombank** modernized its digital banking platform on AWS, handling millions of daily transactions.
+  - **Namitek** runs an AI platform on AWS that automates compliance for regulated industries such as insurance, and is expanding beyond Vietnam.
+  - Amazon supported the training of **more than 5,000 preschool teachers** across Vietnam to deliver STEM education.
+  - The new **AWS Local Zone in Hanoi** brings cloud infrastructure closer to Vietnamese customers.
+- Technology supports the goals of **Resolution 57** and Vietnam's target of sustained double-digit growth. A predictable, transparent regulatory environment is needed to attract investment in AI, cybersecurity, data governance and digital trade.
 
-#### Transitioning to modern application architecture – Microservices
+#### How AWS is fueling Vietnam's AI era
 
-Migrating to a modular system — each function is an **independent service** communicating via **events**, built on three core pillars:
+- AI adoption keeps growing in Vietnam: **26% of businesses** have already adopted AI, and **75,000 businesses** adopted AI for the first time in the past year.
+- **Security first:** AWS is built to be the most secure cloud infrastructure, supporting **143 security standards and compliance certifications**. A Vietnamese telecom software provider moved from fragmented security to 24/7 monitoring, fixing critical vulnerabilities and aligning with international security standards.
+- With a secure foundation, the question moves from *“Can we?”* to *“How far can we go?”*
 
-- **Queue Management**: Handle asynchronous tasks  
-- **Caching Strategy**: Optimize performance  
-- **Message Handling**: Flexible inter-service communication  
+#### Vietnamese customers reimagining what's possible
 
-#### Domain-Driven Design (DDD)
+- **Healthcare:** a proof of concept on **Amazon Bedrock** and **Amazon EC2** traces chronic diseases down to their molecular roots, with every conclusion linked to published evidence: transparent, traceable and explainable AI.
+- **Manufacturing / retail:** Vinasoy, Vietnam's leading soy milk producer, deployed generative AI on **Amazon SageMaker** and **Amazon Bedrock**. Within two months:
+  - Retail display monitoring rose by over **70%** across stores
+  - Out-of-stock rates dropped **20%**
+  - Scoring time fell from **over 20 days to under 2**
+- **Agriculture:** a centralized agriculture data platform on AWS gives full traceability and compliance **from farm to factory to retail**. A unified data layer lets the same data be used across **Amazon Redshift, Amazon Athena, AWS Glue and Amazon Bedrock**, cutting audit time by **50%**.
 
-- **Four-step method**: Identify domain events → arrange timeline → identify actors → define bounded contexts  
-- **Bookstore case study**: Demonstrates real-world DDD application  
-- **Context mapping**: 7 patterns for integrating bounded contexts  
+#### Techcombank – Building the future of banking on AWS (Dr. Jens Lottner)
 
-#### Event-Driven Architecture
+- AI is not replacing people. It amplifies human impact, and **people remain the core of the organization**.
+- Techcombank coordinates many AI agents in workflows across its platform and lets employees build their own agents.
+- **AI Coach:** every employee has an AI assistant beside them that suggests which AI tool to use and how to prompt it for the best result.
+- **Talent:** each AI project needs about two dedicated people. The bank trained about **100** such people (with a failure rate of around 50%) and plans to grow to **300**.
+- **AI Frontline – retail sales powered by AI:** a conversational interface and GenAI content generation (customer insights, meeting preparation, suggested scripts). A 2-month pilot (May – July 2026) showed **15% TOI uplift per relationship manager** and **~90% positive RM feedback**.
+- Lessons from their AI transformation journey:
+  - **Experimentation to real impact:** ROI-based use case prioritization
+  - **Adapting to the pace of tech evolution:** flexible execution approach
+  - **Investment in talent:** workforce upskilling & tooling
+  - **Partnership for success:** access to cutting-edge capabilities
+  - **AI governance & risk management:** disciplined governance and risk mitigation
 
-- **3 integration patterns**: Publish/Subscribe, Point-to-point, Streaming  
-- **Benefits**: Loose coupling, scalability, resilience  
-- **Sync vs async comparison**: Understanding the trade-offs  
+#### Your Path Forward – a three-phase AI roadmap (AWS & G-AsiaPacific)
 
-#### Compute Evolution
-
-- **Shared Responsibility Model**: EC2 → ECS → Fargate → Lambda  
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value  
-- **Functions vs Containers**: Criteria for appropriate choice  
-
-#### Amazon Q Developer
-
-- **SDLC automation**: From planning to maintenance  
-- **Code transformation**: Java upgrade, .NET modernization  
-- **AWS Transform agents**: VMware, Mainframe, .NET migration  
+- **Phase 1 – Assess (2–4 weeks):** audit the AI tools in use, find cost leaks, fragmentation and governance gaps, pilot Amazon Quick & Kiro with one team on a real use case.
+- **Phase 2 – Migrate (1–3 months):** roll out Quick to all business teams, onboard engineering teams to Kiro across the SDLC, centralize dashboards, budgets and audit logs.
+- **Phase 3 – Extend (ongoing):** standardize with spec-driven development, hooks and AI-DLC, run usage analytics to optimize cost, build custom agents on **Amazon Bedrock AgentCore**.
+- Key message: **Govern first, then migrate smart.**
 
 ### Key Takeaways
 
-#### Design Mindset
+#### Strategy
 
-- **Business-first approach**: Always start from the business domain, not the technology  
-- **Ubiquitous language**: Importance of a shared vocabulary between business and tech teams  
-- **Bounded contexts**: Identifying and managing complexity in large systems  
+- **Security is the foundation:** only with a secure, compliant base can companies move fast with AI.
+- **Start from ROI:** pick AI use cases with measurable business impact (e.g., Vinasoy's 70% / 20% results, Techcombank's RM uplift).
+- **Govern first:** audit tools and costs before scaling AI across the organization.
 
-#### Technical Architecture
+#### Technology
 
-- **Event storming technique**: Practical method for modeling business processes  
-- Use **event-driven communication** instead of synchronous calls  
-- **Integration patterns**: When to use sync, async, pub/sub, streaming  
-- **Compute spectrum**: Criteria for choosing between VM, containers, and serverless  
+- **Unified data** is what makes AI architectures powerful: one data layer shared by analytics (Redshift, Athena, Glue) and GenAI (Bedrock).
+- **Explainable AI:** linking every AI answer to evidence builds trust, especially in healthcare and finance.
+- **Agentic AI** is changing the SDLC: spec-driven development, AI-DLC, MCP servers and AI-driven root cause analysis.
 
-#### Modernization Strategy
+#### People
 
-- **Phased approach**: No rushing — follow a clear roadmap  
-- **7Rs framework**: Multiple modernization paths depending on the application  
-- **ROI measurement**: Cost reduction + business agility  
+- AI amplifies people instead of replacing them. Investing in **upskilling** is as important as investing in technology.
 
 ### Applying to Work
 
-- **Apply DDD** to current projects: Event storming sessions with business teams  
-- **Refactor microservices**: Use bounded contexts to define service boundaries  
-- **Implement event-driven patterns**: Replace some sync calls with async messaging  
-- **Adopt serverless**: Pilot AWS Lambda for suitable use cases  
-- **Try Amazon Q Developer**: Integrate into the dev workflow to boost productivity  
+- **Final project:** design my agent on **Amazon Bedrock AgentCore** with a clear, measurable goal, and add **Bedrock Guardrails** and citations so answers are traceable.
+- **Security first:** apply IAM least privilege, AWS WAF and CloudWatch monitoring from the start, not at the end.
+- **Data:** keep project data in S3/DynamoDB in a clean, unified structure so it can be reused for both analytics and AI.
+- **Development workflow:** try spec-driven development and AI coding tools (Kiro, MCP servers) while always reviewing AI-generated code.
 
 ### Event Experience
 
-Attending the **“GenAI-powered App-DB Modernization”** workshop was extremely valuable, giving me a comprehensive view of modernizing applications and databases using advanced methods and tools. Key experiences included:
+Watching AWS Cloud Day Hanoi together with the First Cloud AI Journey members was a great way to see how AWS and AI are used in Vietnam at a large scale.
 
-#### Learning from highly skilled speakers
-- Experts from AWS and major tech organizations shared **best practices** in modern application design.  
-- Through real-world case studies, I gained a deeper understanding of applying **DDD** and **Event-Driven Architecture** to large projects.  
+#### Learning from real Vietnamese case studies
+- The stories from Techcombank, Vinasoy and the agriculture and healthcare companies showed real numbers, not just theory. They helped me understand how services I studied in my worklog (Bedrock, EC2, S3, DynamoDB) create business value.
 
-#### Hands-on technical exposure
-- Participating in **event storming** sessions helped me visualize how to **model business processes** into domain events.  
-- Learned how to **split microservices** and define **bounded contexts** to manage large-system complexity.  
-- Understood trade-offs between **synchronous and asynchronous communication** and integration patterns like **pub/sub, point-to-point, streaming**.  
+#### Seeing where the industry is going
+- The agenda on agentic AI, AI-DLC, MCP servers and the AWS Security Agent showed me what modern software teams are moving towards.
+- The three-phase roadmap (Assess → Migrate → Extend) gave me a simple framework for bringing AI into an organization.
 
-#### Leveraging modern tools
-- Explored **Amazon Q Developer**, an AI tool for SDLC support from planning to maintenance.  
-- Learned to **automate code transformation** and pilot serverless with **AWS Lambda** to improve productivity.  
-
-#### Networking and discussions
-- The workshop offered opportunities to exchange ideas with experts, peers, and business teams, enhancing the **ubiquitous language** between business and tech.  
-- Real-world examples reinforced the importance of the **business-first approach** rather than focusing solely on technology.  
+#### Networking
+- Watching the event together created many chances to discuss the sessions with other interns and mentors and to share our own ideas for AI projects.
 
 #### Lessons learned
-- Applying DDD and event-driven patterns reduces **coupling** while improving **scalability** and **resilience**.  
-- Modernization requires a **phased approach** with **ROI measurement**; rushing the process can be risky.  
-- AI tools like Amazon Q Developer can significantly **boost productivity** when integrated into the current workflow.  
+- AI success depends on security, governance, data and people, not only on models.
+- Clear metrics (ROI, time saved, adoption rate) are the best way to prove the value of an AI project.
 
-#### Some event photos
-*Add your event photos here*  
+#### Event photos
 
-> Overall, the event not only provided technical knowledge but also helped me reshape my thinking about application design, system modernization, and cross-team collaboration.
+![Check-in at AWS Cloud and AI Day Hanoi](/images/4-EventParticipated/4.1-Event1/checkin.jpg?width=300px)
+
+![Agenda of AWS Cloud and AI Day Hanoi](/images/4-EventParticipated/4.1-Event1/agenda.jpg?width=600px)
+
+![Techcombank – AI Frontline: retail sales of the future powered by AI](/images/4-EventParticipated/4.1-Event1/techcombank-ai-frontline.jpg?width=600px)
+
+![Techcombank – Reflection from their AI transformation journey](/images/4-EventParticipated/4.1-Event1/techcombank-reflection.jpg?width=600px)
+
+![Your Path Forward – a three-phase AI roadmap](/images/4-EventParticipated/4.1-Event1/path-forward.jpg?width=600px)
+
+> Overall, the watch party showed me how cloud and AI are changing Vietnamese businesses and gave me practical ideas to apply in my own AWS projects.

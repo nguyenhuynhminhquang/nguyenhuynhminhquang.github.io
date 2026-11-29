@@ -1,59 +1,36 @@
 ---
 title: "Worklog Tuần 11"
 date: 2024-01-01
-weight: 2
+weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 11:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Xây dựng và triển khai AI agent lên production với Amazon Bedrock AgentCore.
+* Tích hợp tool, memory, identity và observability cho agent.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Tìm hiểu Amazon Bedrock AgentCore: <br> &emsp; + AgentCore Runtime <br> &emsp; + AgentCore Gateway <br> &emsp; + AgentCore Memory <br> &emsp; + AgentCore Identity <br> &emsp; + AgentCore Observability <br> &emsp; + Built-in tool: Code Interpreter, Browser | 23/11/2026 | 23/11/2026 | <https://docs.aws.amazon.com/bedrock-agentcore/> |
+| 3 | - **Thực hành:** <br> &emsp; + Xây dựng agent bằng framework mã nguồn mở (Strands Agents) dùng model Bedrock <br> &emsp; + Deploy agent lên AgentCore Runtime bằng starter toolkit <br> &emsp; + Gọi agent qua AWS CLI / SDK | 24/11/2026 | 24/11/2026 | <https://docs.aws.amazon.com/bedrock-agentcore/> |
+| 4 | - **Thực hành:** <br> &emsp; + Thêm AgentCore Memory (ngắn hạn & dài hạn) cho hội thoại nhiều lượt <br> &emsp; + Dùng AgentCore Gateway biến API có sẵn (API Gateway / OpenAPI) thành MCP tool cho agent | 25/11/2026 | 25/11/2026 | <https://docs.aws.amazon.com/bedrock-agentcore/> |
+| 5 | - **Thực hành:** <br> &emsp; + Cấu hình AgentCore Identity với Cognito làm inbound authorizer (JWT) <br> &emsp; + Cấu hình outbound credential để agent gọi tool an toàn <br> &emsp; + Áp dụng IAM execution role tối thiểu quyền cho agent | 26/11/2026 | 27/11/2026 | <https://docs.aws.amazon.com/bedrock-agentcore/> |
+| 6 | - **Thực hành:** <br> &emsp; + Bật AgentCore Observability: trace, metric và log trên CloudWatch (GenAI Observability) <br> &emsp; + Debug các lần gọi tool của agent và tối ưu latency / chi phí token | 27/11/2026 | 27/11/2026 | <https://docs.aws.amazon.com/bedrock-agentcore/> |
 
 
 ### Kết quả đạt được tuần 11:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Hiểu sự khác nhau giữa gọi model đơn thuần và agent, cùng các thành phần của AgentCore.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Deploy agent lên AgentCore Runtime dưới dạng endpoint serverless được quản lý.
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+* Bổ sung ngữ cảnh và khả năng cho agent:
+  * Memory ngắn hạn & dài hạn
+  * Tool được cung cấp qua AgentCore Gateway (MCP)
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+* Bảo mật agent đầu-cuối với Cognito (inbound) và AgentCore Identity (outbound).
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Giám sát và xử lý sự cố agent bằng trace và metric trên CloudWatch.

@@ -1,57 +1,42 @@
 ---
 title: "Week 2 Worklog"
 date: 2024-01-01
-weight: 1
+weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 2 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Understand identity and access management on AWS with IAM.
+* Grasp core networking concepts and build a custom network with Amazon VPC.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Learn AWS IAM: <br> &emsp; + Users & Groups <br> &emsp; + Roles <br> &emsp; + Policies (AWS managed, customer managed, inline) <br> &emsp; + Principle of least privilege | 09/21/2026 | 09/21/2026 | <https://docs.aws.amazon.com/iam/> |
+| 3 | - **Practice:** <br> &emsp; + Create IAM users & groups, attach policies <br> &emsp; + Enable MFA for root and IAM users <br> &emsp; + Write a custom JSON policy (Effect, Action, Resource, Condition) <br> &emsp; + Create an Access Key for an IAM user to use with AWS CLI instead of root | 09/22/2026 | 09/22/2026 | <https://docs.aws.amazon.com/iam/> |
+| 4 | - Learn Amazon VPC: <br> &emsp; + CIDR & Subnets (public / private) <br> &emsp; + Route Table <br> &emsp; + Internet Gateway <br> &emsp; + NAT Gateway | 09/23/2026 | 09/23/2026 | <https://docs.aws.amazon.com/vpc/> |
+| 5 | - Compare Security Group (stateful) and Network ACL (stateless) <br> - Overview of VPC Peering, Transit Gateway and VPC Endpoint <br> - Learn about Bastion Host | 09/24/2026 | 09/25/2026 | <https://docs.aws.amazon.com/vpc/> |
+| 6 | - **Practice:** <br> &emsp; + Create a custom VPC with 2 public & 2 private subnets across 2 AZs <br> &emsp; + Configure Internet Gateway, NAT Gateway and route tables <br> &emsp; + Launch EC2 in public and private subnets, connect via Bastion Host | 09/25/2026 | 09/25/2026 | <https://docs.aws.amazon.com/vpc/> |
 
 
 ### Week 2 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Understood the main components of IAM and how AWS evaluates permissions:
+  * Users, Groups, Roles
+  * Identity-based vs resource-based policies
+  * Explicit Deny > Allow > implicit Deny
 
-* Successfully created and configured an AWS Free Tier account.
+* Secured the AWS account: enabled MFA, stopped using root access keys, used IAM users for daily work.
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+* Able to write and attach custom IAM policies following the least-privilege principle.
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+* Designed and built a custom VPC including:
+  * Public / private subnets across multiple AZs
+  * Internet Gateway & NAT Gateway
+  * Route tables for each subnet type
 
-* Used AWS CLI to perform basic operations such as:
+* Clearly distinguished Security Group and Network ACL and applied them to control traffic.
 
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Successfully connected to an EC2 instance in a private subnet through a Bastion Host.

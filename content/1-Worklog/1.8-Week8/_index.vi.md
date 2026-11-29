@@ -1,59 +1,37 @@
 ---
 title: "Worklog Tuần 8"
 date: 2024-01-01
-weight: 1
+weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 8:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Triển khai xác thực và phân quyền người dùng với Amazon Cognito.
+* Bảo vệ API trên API Gateway bằng Cognito.
+* Ôn tập kiến thức nửa đầu kỳ thực tập và lên kế hoạch cho dự án cuối kỳ.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Tìm hiểu Amazon Cognito: <br> &emsp; + User Pool <br> &emsp; + Identity Pool <br> &emsp; + Token: ID, Access, Refresh (JWT) <br> &emsp; + Các luồng OAuth 2.0 / OIDC | 02/11/2026 | 02/11/2026 | <https://docs.aws.amazon.com/cognito/> |
+| 3 | - **Thực hành:** <br> &emsp; + Tạo User Pool và App client <br> &emsp; + Cấu hình đăng ký / đăng nhập, xác minh email, password policy, MFA <br> &emsp; + Sử dụng Managed Login (Hosted UI) | 03/11/2026 | 03/11/2026 | <https://docs.aws.amazon.com/cognito/> |
+| 4 | - **Thực hành:** <br> &emsp; + Tạo Cognito Authorizer cho API Gateway <br> &emsp; + Gọi API bằng JWT token <br> &emsp; + Phân quyền bằng OAuth scope và Cognito group | 04/11/2026 | 04/11/2026 | <https://docs.aws.amazon.com/cognito/> |
+| 5 | - Tìm hiểu & thực hành Identity Pool: <br> &emsp; + Đổi token lấy AWS credential tạm thời <br> &emsp; + IAM role cho người dùng đã xác thực / khách <br> &emsp; + Cho phép mỗi user upload vào prefix S3 riêng | 05/11/2026 | 06/11/2026 | <https://docs.aws.amazon.com/cognito/> |
+| 6 | - Ôn tập giữa kỳ: <br> &emsp; + Ôn lại IAM, VPC, EC2, S3, CloudWatch, Systems Manager, DynamoDB, API Gateway, Cognito <br> &emsp; + Phác thảo kiến trúc cho dự án cuối kỳ <br> &emsp; + Trao đổi và nhận góp ý từ mentor | 06/11/2026 | 06/11/2026 | <https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html> |
 
 
 ### Kết quả đạt được tuần 8:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Hiểu vai trò của User Pool (xác thực) và Identity Pool (cấp quyền AWS).
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Xây dựng hoàn chỉnh luồng đăng ký / đăng nhập có xác minh email và MFA trên Cognito.
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+* Bảo vệ endpoint API Gateway bằng Cognito Authorizer:
+  * Xác thực JWT token
+  * Giới hạn truy cập theo scope và group
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+* Cấp quyền AWS tạm thời, chi tiết cho người dùng cuối qua Identity Pool.
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Củng cố kiến thức nửa đầu kỳ và phác thảo kiến trúc dự án cuối kỳ cùng góp ý của mentor.

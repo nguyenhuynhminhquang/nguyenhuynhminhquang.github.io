@@ -1,59 +1,40 @@
 ---
 title: "Worklog Tuần 10"
 date: 2024-01-01
-weight: 2
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 10:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Hiểu về Generative AI trên AWS với Amazon Bedrock.
+* Gọi foundation model qua API và xây dựng RAG với Knowledge Base.
+* Áp dụng Guardrails để ứng dụng AI an toàn.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Tìm hiểu Amazon Bedrock: <br> &emsp; + Foundation model (Anthropic Claude, Amazon Nova / Titan, Meta Llama, ...) <br> &emsp; + Model access <br> &emsp; + Chi phí (tính theo token on-demand) <br> &emsp; + Playground (chat, text, image) | 16/11/2026 | 16/11/2026 | <https://docs.aws.amazon.com/bedrock/> |
+| 3 | - **Thực hành:** <br> &emsp; + Bật model access và thử prompt trên Playground <br> &emsp; + Prompt engineering: system prompt, temperature, top-p, max tokens <br> &emsp; + Gọi InvokeModel & Converse API qua AWS CLI và SDK (boto3) | 17/11/2026 | 17/11/2026 | <https://docs.aws.amazon.com/bedrock/> |
+| 4 | - Tìm hiểu & thực hành Knowledge Base (RAG): <br> &emsp; + Embedding & vector store <br> &emsp; + Data source S3 & chiến lược chunking <br> &emsp; + Tạo Knowledge Base từ tài liệu trên S3 <br> &emsp; + Thử Retrieve & RetrieveAndGenerate | 18/11/2026 | 18/11/2026 | <https://docs.aws.amazon.com/bedrock/> |
+| 5 | - Tìm hiểu & thực hành Bedrock Guardrails: <br> &emsp; + Content filter <br> &emsp; + Denied topic <br> &emsp; + Phát hiện & ẩn PII <br> &emsp; + Áp dụng guardrail khi gọi model | 19/11/2026 | 20/11/2026 | <https://docs.aws.amazon.com/bedrock/> |
+| 6 | - **Thực hành:** <br> &emsp; + Xây dựng backend chatbot đơn giản gọi Converse API, lưu lịch sử chat vào DynamoDB <br> &emsp; + Public qua API Gateway được bảo vệ bởi Cognito <br> &emsp; + Bật model invocation logging về CloudWatch Logs / S3 | 20/11/2026 | 20/11/2026 | <https://docs.aws.amazon.com/bedrock/> |
 
 
 ### Kết quả đạt được tuần 10:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Hiểu các khái niệm Generative AI và các foundation model có trên Bedrock.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Gọi model bằng code qua InvokeModel và Converse API (CLI & boto3).
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+* Áp dụng prompt engineering và tinh chỉnh tham số inference để cải thiện câu trả lời.
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+* Xây dựng giải pháp RAG với Bedrock Knowledge Base dùng tài liệu lưu trên S3.
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
+* Tăng độ an toàn cho phản hồi AI bằng Guardrails (content filter, denied topic, ẩn PII).
 
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Tích hợp Bedrock với các dịch vụ đã học:
+  * DynamoDB lưu lịch sử chat
+  * API Gateway + Cognito để truy cập an toàn
+  * CloudWatch ghi log invocation

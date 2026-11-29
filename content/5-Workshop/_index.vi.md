@@ -6,28 +6,32 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
-
-# Đảm bảo truy cập Hybrid an toàn đến S3 bằng cách sử dụng VPC endpoint
+# SIEM và SOAR serverless trên AWS với LogSentinel
 
 #### Tổng quan
 
-**AWS PrivateLink** cung cấp kết nối riêng tư đến các dịch vụ aws từ VPCs hoặc trung tâm dữ liệu (on-premise) mà không làm lộ lưu lượng truy cập ra ngoài public internet.
+**LogSentinel** là hệ thống giám sát bảo mật (SIEM) và phản ứng tự động (SOAR) xây dựng trên AWS. Hệ thống giúp doanh nghiệp vừa và nhỏ không có Trung tâm điều hành an ninh (SOC) phát hiện tấn công trong vài giây và phản ứng tự động, không cần chờ con người.
 
-Trong bài lab này, chúng ta sẽ học cách tạo, cấu hình, và kiểm tra VPC endpoints để cho phép workload của bạn tiếp cận các dịch vụ AWS mà không cần đi qua Internet công cộng.
+Trong bài lab này, bạn sẽ học cách triển khai LogSentinel bằng **AWS CDK (Python)**, cấu hình các dịch vụ AWS mà hệ thống sử dụng, rồi tự tấn công hệ thống để kiểm chứng rằng nó phát hiện được tấn công, chặn kẻ tấn công và cảnh báo cho quản trị viên.
 
-Chúng ta sẽ tạo hai loại endpoints để truy cập đến Amazon S3: gateway vpc endpoint và interface vpc endpoint. Hai loại vpc endpoints này mang đến nhiều lợi ích tùy thuộc vào việc bạn truy cập đến S3 từ môi trường cloud hay từ trung tâm dữ liệu (on-premise).
-+ **Gateway** - Tạo gateway endpoint để gửi lưu lượng đến Amazon S3 hoặc DynamoDB using private IP addresses. Bạn điều hướng lưu lượng từ VPC của bạn đến gateway endpoint bằng các bảng định tuyến (route tables)
-+ **Interface** - Tạo interface endpoint để gửi lưu lượng đến các dịch vụ điểm cuối (endpoints) sử dụng Network Load Balancer để phân phối lưu lượng. Lưu lượng dành cho dịch vụ điểm cuối được resolved bằng DNS.
+Bạn sẽ bảo vệ hai loại mục tiêu, mỗi loại được theo dõi qua một nguồn log riêng. Cùng nhau, chúng bao phủ cả ứng dụng chạy trên cloud lẫn tài khoản AWS chứa ứng dụng đó.
+
++ **Ứng dụng web** - CloudWatch Agent trên Amazon EC2 gửi log ứng dụng web về Amazon CloudWatch Logs. Lambda Detector phát hiện dò mật khẩu, SQL injection, nhập sai mã 2FA nhiều lần và quét đường dẫn, rồi khóa IP của kẻ tấn công trong 24 giờ, kể cả ở biên mạng với AWS WAF trên Amazon CloudFront.
++ **Tài khoản AWS** - AWS CloudTrail ghi lại mọi lệnh gọi API trong tài khoản. Cùng Detector đó phát hiện đăng nhập root, giả mạo CloudTrail hoặc KMS và leo thang đặc quyền IAM, rồi cảnh báo quản trị viên qua email Amazon SNS và Telegram.
+
+#### Demo
+
++ **Video demo:** [LogSentinel demo](https://youtu.be/5wFSa2Bll0U)
++ **Mã nguồn:** [github.com/roseisred0-cell/log-sentinel](https://github.com/roseisred0-cell/log-sentinel)
 
 #### Nội dung
 
-1. [Tổng quan về workshop](5.1-Workshop-overview/)
-2. [Chuẩn bị](5.2-Prerequiste/)
-3. [Truy cập đến S3 từ VPC](5.3-S3-vpc/)
-4. [Truy cập đến S3 từ TTDL On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (làm thêm)](5.5-Policy/)
-6. [Dọn dẹp tài nguyên](5.6-Cleanup/)
+1. [Tổng quan workshop](5.1-workshop-overview/)
+2. [Chuẩn bị](5.2-prerequiste/)
+3. [Triển khai hạ tầng](5.3-deploy-infrastructure/)
+4. [Đăng nhập, 2FA và quản trị vai trò](5.4-identity-and-roles/)
+5. [Mô phỏng tấn công và kiểm chứng phát hiện](5.5-attack-simulation/)
+6. [SOC Console và trợ lý AI](5.6-soc-console-and-ai/)
+7. [Điều tra với Amazon Athena](5.7-investigate-with-athena/)
+8. [Tự giám sát và kiểm soát chi phí](5.8-monitoring-and-cost/)
+9. [Dọn dẹp tài nguyên](5.9-cleanup/)

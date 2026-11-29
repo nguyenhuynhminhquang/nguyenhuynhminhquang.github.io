@@ -1,57 +1,41 @@
 ---
 title: "Week 12 Worklog"
 date: 2024-01-01
-weight: 2
+weight: 12
 chapter: false
 pre: " <b> 1.12. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 12 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Finalize, harden and verify the final project **LogSentinel** (SIEM + SOAR on AWS).
+* Write the proposal and workshop documentation, estimate cost and present the results.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Finalize and deploy LogSentinel with AWS CDK in edge mode: <br> &emsp; + CloudFront + AWS WAF web ACL (`us-east-1`) <br> &emsp; + WafSync Lambda triggered by EventBridge every minute <br> &emsp; + Elastic IP for the EC2 origin <br> - Verify the pipeline: CloudWatch Logs → Detector Lambda → DynamoDB, SNS, Telegram | 11/30/2026 | 12/01/2026 | <https://docs.aws.amazon.com/cdk/v2/guide/home.html> |
+| 3 | - End-to-end testing: <br> &emsp; + Run the full test suite (873 tests, 197 of them red-team scenarios) <br> &emsp; + Simulate attacks with `attack_sim.py` (brute force, SQL injection, MFA bypass) and IAM privilege escalation via CloudTrail <br> - Security review: <br> &emsp; + IAM least privilege for each Lambda and EC2 <br> &emsp; + Security group limited to the CloudFront prefix list + secret header <br> &emsp; + IMDSv2, KMS encryption, Secrets Manager | 12/02/2026 | 12/03/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html> |
+| 4 | - **Practice:** <br> &emsp; + Set up Athena workgroup (1 GB scan limit), Glue table and saved queries for CloudTrail logs in S3 <br> &emsp; + Create CloudWatch alarms: Detector errors, WafSync errors, CloudTrail tampering, critical web incident <br> &emsp; + Configure AWS Budgets alerts (80% actual, 100% forecast) | 12/04/2026 | 12/08/2026 | <https://docs.aws.amazon.com/athena/> |
+| 5 | - Write the proposal and the workshop guide <br> - Draw the architecture diagram and review it against the AWS Well-Architected Framework <br> - Estimate cost for direct mode and edge mode <br> - Capture screenshots for the workshop and clean up unused resources | 12/09/2026 | 12/11/2026 | <https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html> |
+| 6 | - Present LogSentinel to the mentor (live demo) <br> - Retrospective and summary of the internship | 12/14/2026 | 12/14/2026 |  |
 
 
 ### Week 12 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Completed and deployed LogSentinel in edge mode, integrating:
+  * EC2 (Nginx + Flask), CloudFront, AWS WAF, Elastic IP
+  * CloudWatch Logs, CloudTrail, Lambda (Detector, WafSync, Governance)
+  * DynamoDB, SNS, EventBridge, Cognito
+  * S3, Athena, Glue Data Catalog
+  * KMS, Secrets Manager, Systems Manager Session Manager
 
-* Successfully created and configured an AWS Free Tier account.
+* Verified detection and automated response end to end: attacks were detected, the attacker's IP was blocked at AWS WAF within about one minute, and alerts reached Telegram and email.
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+* Hardened the system following AWS security best practices and passed the full automated test suite before the final deployment.
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+* Added self-monitoring and cost control with CloudWatch alarms, AWS Budgets and capped Athena queries.
 
-* Used AWS CLI to perform basic operations such as:
+* Produced the proposal, workshop guide, architecture diagram and cost estimate (about USD 28–30/month in edge mode); cleaned up resources to avoid unnecessary charges.
 
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Presented the project and received feedback from the mentor; consolidated 12 weeks of learning on AWS.

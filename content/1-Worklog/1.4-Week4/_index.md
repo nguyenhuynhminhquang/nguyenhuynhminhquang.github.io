@@ -1,57 +1,40 @@
 ---
 title: "Week 4 Worklog"
 date: 2024-01-01
-weight: 1
+weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 4 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Master object storage with Amazon S3.
+* Secure S3 data and manage its lifecycle; host a static website on S3.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Learn Amazon S3: <br> &emsp; + Bucket, Object, Key, Prefix <br> &emsp; + Storage classes (Standard, IA, One Zone-IA, Glacier, Intelligent-Tiering) <br> &emsp; + Durability, availability & consistency model | 10/05/2026 | 10/05/2026 | <https://docs.aws.amazon.com/s3/> |
+| 3 | - Learn S3 security: <br> &emsp; + Block Public Access <br> &emsp; + Bucket Policy vs IAM Policy <br> &emsp; + Encryption: SSE-S3, SSE-KMS <br> &emsp; + Presigned URL | 10/06/2026 | 10/06/2026 | <https://docs.aws.amazon.com/s3/> |
+| 4 | - Learn S3 data management: <br> &emsp; + Versioning <br> &emsp; + Lifecycle rules <br> &emsp; + Replication (CRR / SRR) <br> &emsp; + Event Notifications | 10/07/2026 | 10/07/2026 | <https://docs.aws.amazon.com/s3/> |
+| 5 | - **Practice:** <br> &emsp; + Host a static website on S3 <br> &emsp; + Write a bucket policy allowing public read for the website <br> &emsp; + Use AWS CLI: s3 cp / sync / ls, s3api, s3 presign | 10/08/2026 | 10/09/2026 | <https://docs.aws.amazon.com/s3/> |
+| 6 | - **Practice:** <br> &emsp; + Enable Versioning and restore a deleted object <br> &emsp; + Create a lifecycle rule to move objects to S3 IA / Glacier <br> &emsp; + Access S3 from a private EC2 through a Gateway Endpoint with an IAM Role | 10/09/2026 | 10/09/2026 | <https://docs.aws.amazon.com/s3/> |
 
 
 ### Week 4 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Understood S3 concepts and chose suitable storage classes by access pattern and cost.
 
-* Successfully created and configured an AWS Free Tier account.
+* Applied S3 security best practices:
+  * Kept Block Public Access on for private buckets
+  * Combined bucket policies & IAM policies
+  * Enabled default encryption
+  * Shared objects temporarily with Presigned URLs
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+* Hosted a static website on S3 successfully.
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+* Managed data with Versioning and Lifecycle rules to protect data and optimize storage cost.
 
-* Used AWS CLI to perform basic operations such as:
+* Proficient with AWS CLI for S3 operations (upload, sync, list, presign).
 
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Accessed S3 privately from a private subnet via a VPC Gateway Endpoint.

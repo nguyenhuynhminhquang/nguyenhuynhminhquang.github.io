@@ -1,242 +1,105 @@
 ---
-title : "Các bước chuẩn bị"
-date : 2024-01-01 
+title : "Chuẩn bị"
+date : 2024-01-01
 weight : 2
 chapter : false
 pre : " <b> 5.2. </b> "
 ---
 
-#### IAM permissions
-Gắn IAM permission policy sau vào tài khoản aws user của bạn để triển khai và dọn dẹp tài nguyên trong workshop này.
-```
-{
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Sid": "VisualEditor0",
-            "Effect": "Allow",
-            "Action": [
-                "cloudformation:*",
-                "cloudwatch:*",
-                "ec2:AcceptTransitGatewayPeeringAttachment",
-                "ec2:AcceptTransitGatewayVpcAttachment",
-                "ec2:AllocateAddress",
-                "ec2:AssociateAddress",
-                "ec2:AssociateIamInstanceProfile",
-                "ec2:AssociateRouteTable",
-                "ec2:AssociateSubnetCidrBlock",
-                "ec2:AssociateTransitGatewayRouteTable",
-                "ec2:AssociateVpcCidrBlock",
-                "ec2:AttachInternetGateway",
-                "ec2:AttachNetworkInterface",
-                "ec2:AttachVolume",
-                "ec2:AttachVpnGateway",
-                "ec2:AuthorizeSecurityGroupEgress",
-                "ec2:AuthorizeSecurityGroupIngress",
-                "ec2:CreateClientVpnEndpoint",
-                "ec2:CreateClientVpnRoute",
-                "ec2:CreateCustomerGateway",
-                "ec2:CreateDhcpOptions",
-                "ec2:CreateFlowLogs",
-                "ec2:CreateInternetGateway",
-                "ec2:CreateLaunchTemplate",
-                "ec2:CreateNetworkAcl",
-                "ec2:CreateNetworkInterface",
-                "ec2:CreateNetworkInterfacePermission",
-                "ec2:CreateRoute",
-                "ec2:CreateRouteTable",
-                "ec2:CreateSecurityGroup",
-                "ec2:CreateSubnet",
-                "ec2:CreateSubnetCidrReservation",
-                "ec2:CreateTags",
-                "ec2:CreateTransitGateway",
-                "ec2:CreateTransitGatewayPeeringAttachment",
-                "ec2:CreateTransitGatewayPrefixListReference",
-                "ec2:CreateTransitGatewayRoute",
-                "ec2:CreateTransitGatewayRouteTable",
-                "ec2:CreateTransitGatewayVpcAttachment",
-                "ec2:CreateVpc",
-                "ec2:CreateVpcEndpoint",
-                "ec2:CreateVpcEndpointConnectionNotification",
-                "ec2:CreateVpcEndpointServiceConfiguration",
-                "ec2:CreateVpnConnection",
-                "ec2:CreateVpnConnectionRoute",
-                "ec2:CreateVpnGateway",
-                "ec2:DeleteCustomerGateway",
-                "ec2:DeleteFlowLogs",
-                "ec2:DeleteInternetGateway",
-                "ec2:DeleteNetworkInterface",
-                "ec2:DeleteNetworkInterfacePermission",
-                "ec2:DeleteRoute",
-                "ec2:DeleteRouteTable",
-                "ec2:DeleteSecurityGroup",
-                "ec2:DeleteSubnet",
-                "ec2:DeleteSubnetCidrReservation",
-                "ec2:DeleteTags",
-                "ec2:DeleteTransitGateway",
-                "ec2:DeleteTransitGatewayPeeringAttachment",
-                "ec2:DeleteTransitGatewayPrefixListReference",
-                "ec2:DeleteTransitGatewayRoute",
-                "ec2:DeleteTransitGatewayRouteTable",
-                "ec2:DeleteTransitGatewayVpcAttachment",
-                "ec2:DeleteVpc",
-                "ec2:DeleteVpcEndpoints",
-                "ec2:DeleteVpcEndpointServiceConfigurations",
-                "ec2:DeleteVpnConnection",
-                "ec2:DeleteVpnConnectionRoute",
-                "ec2:Describe*",
-                "ec2:DetachInternetGateway",
-                "ec2:DisassociateAddress",
-                "ec2:DisassociateRouteTable",
-                "ec2:GetLaunchTemplateData",
-                "ec2:GetTransitGatewayAttachmentPropagations",
-                "ec2:ModifyInstanceAttribute",
-                "ec2:ModifySecurityGroupRules",
-                "ec2:ModifyTransitGatewayVpcAttachment",
-                "ec2:ModifyVpcAttribute",
-                "ec2:ModifyVpcEndpoint",
-                "ec2:ReleaseAddress",
-                "ec2:ReplaceRoute",
-                "ec2:RevokeSecurityGroupEgress",
-                "ec2:RevokeSecurityGroupIngress",
-                "ec2:RunInstances",
-                "ec2:StartInstances",
-                "ec2:StopInstances",
-                "ec2:UpdateSecurityGroupRuleDescriptionsEgress",
-                "ec2:UpdateSecurityGroupRuleDescriptionsIngress",
-                "iam:AddRoleToInstanceProfile",
-                "iam:AttachRolePolicy",
-                "iam:CreateInstanceProfile",
-                "iam:CreatePolicy",
-                "iam:CreateRole",
-                "iam:DeleteInstanceProfile",
-                "iam:DeletePolicy",
-                "iam:DeleteRole",
-                "iam:DeleteRolePolicy",
-                "iam:DetachRolePolicy",
-                "iam:GetInstanceProfile",
-                "iam:GetPolicy",
-                "iam:GetRole",
-                "iam:GetRolePolicy",
-                "iam:ListPolicyVersions",
-                "iam:ListRoles",
-                "iam:PassRole",
-                "iam:PutRolePolicy",
-                "iam:RemoveRoleFromInstanceProfile",
-                "lambda:CreateFunction",
-                "lambda:DeleteFunction",
-                "lambda:DeleteLayerVersion",
-                "lambda:GetFunction",
-                "lambda:GetLayerVersion",
-                "lambda:InvokeFunction",
-                "lambda:PublishLayerVersion",
-                "logs:CreateLogGroup",
-                "logs:DeleteLogGroup",
-                "logs:DescribeLogGroups",
-                "logs:PutRetentionPolicy",
-                "route53:ChangeTagsForResource",
-                "route53:CreateHealthCheck",
-                "route53:CreateHostedZone",
-                "route53:CreateTrafficPolicy",
-                "route53:DeleteHostedZone",
-                "route53:DisassociateVPCFromHostedZone",
-                "route53:GetHostedZone",
-                "route53:ListHostedZones",
-                "route53domains:ListDomains",
-                "route53domains:ListOperations",
-                "route53domains:ListTagsForDomain",
-                "route53resolver:AssociateResolverEndpointIpAddress",
-                "route53resolver:AssociateResolverRule",
-                "route53resolver:CreateResolverEndpoint",
-                "route53resolver:CreateResolverRule",
-                "route53resolver:DeleteResolverEndpoint",
-                "route53resolver:DeleteResolverRule",
-                "route53resolver:DisassociateResolverEndpointIpAddress",
-                "route53resolver:DisassociateResolverRule",
-                "route53resolver:GetResolverEndpoint",
-                "route53resolver:GetResolverRule",
-                "route53resolver:ListResolverEndpointIpAddresses",
-                "route53resolver:ListResolverEndpoints",
-                "route53resolver:ListResolverRuleAssociations",
-                "route53resolver:ListResolverRules",
-                "route53resolver:ListTagsForResource",
-                "route53resolver:UpdateResolverEndpoint",
-                "route53resolver:UpdateResolverRule",
-                "s3:AbortMultipartUpload",
-                "s3:CreateBucket",
-                "s3:DeleteBucket",
-                "s3:DeleteObject",
-                "s3:GetAccountPublicAccessBlock",
-                "s3:GetBucketAcl",
-                "s3:GetBucketOwnershipControls",
-                "s3:GetBucketPolicy",
-                "s3:GetBucketPolicyStatus",
-                "s3:GetBucketPublicAccessBlock",
-                "s3:GetObject",
-                "s3:GetObjectVersion",
-                "s3:GetBucketVersioning",
-                "s3:ListAccessPoints",
-                "s3:ListAccessPointsForObjectLambda",
-                "s3:ListAllMyBuckets",
-                "s3:ListBucket",
-                "s3:ListBucketMultipartUploads",
-                "s3:ListBucketVersions",
-                "s3:ListJobs",
-                "s3:ListMultipartUploadParts",
-                "s3:ListMultiRegionAccessPoints",
-                "s3:ListStorageLensConfigurations",
-                "s3:PutAccountPublicAccessBlock",
-                "s3:PutBucketAcl",
-                "s3:PutBucketPolicy",
-                "s3:PutBucketPublicAccessBlock",
-                "s3:PutObject",
-                "secretsmanager:CreateSecret",
-                "secretsmanager:DeleteSecret",
-                "secretsmanager:DescribeSecret",
-                "secretsmanager:GetSecretValue",
-                "secretsmanager:ListSecrets",
-                "secretsmanager:ListSecretVersionIds",
-                "secretsmanager:PutResourcePolicy",
-                "secretsmanager:TagResource",
-                "secretsmanager:UpdateSecret",
-                "sns:ListTopics",
-                "ssm:DescribeInstanceProperties",
-                "ssm:DescribeSessions",
-                "ssm:GetConnectionStatus",
-                "ssm:GetParameters",
-                "ssm:ListAssociations",
-                "ssm:ResumeSession",
-                "ssm:StartSession",
-                "ssm:TerminateSession"
-            ],
-            "Resource": "*"
-        }
-    ]
-}
+#### 1. Tài khoản AWS và quyền
 
++ Một tài khoản AWS cho phép bạn tạo IAM role, tài nguyên VPC, EC2, Lambda, DynamoDB, CloudTrail, CloudFront, WAF, Cognito, KMS, Secrets Manager, Athena và Glue.
++ Một IAM user hoặc user IAM Identity Center có policy `AdministratorAccess`. CDK tạo nhiều IAM role cho stack, nên quyền hẹp hơn thường khiến việc triển khai thất bại.
+
+{{% notice warning %}}
+Không dùng **root user** cho workshop này. Thực tế, đăng nhập bằng root là một trong những sự kiện mà LogSentinel phát hiện.
+{{% /notice %}}
+
+![Quyền của IAM user](/images/5-Workshop/5.2-Prerequiste/iam-permissions.png)
+
+#### 2. Công cụ trên máy của bạn
+
+| Công cụ | Phiên bản | Lệnh kiểm tra |
+|---|---|---|
+| AWS CLI | v2 | `aws --version` |
+| Node.js | 20 trở lên (CDK CLI yêu cầu) | `node --version` |
+| AWS CDK CLI | v2 | `cdk --version` |
+| Python | 3.12 | `python --version` |
+| Git | bất kỳ | `git --version` |
+
+Cài CDK CLI nếu chưa có:
+
+```bash
+npm install -g aws-cdk
 ```
 
-#### Khởi tạo tài nguyên bằng CloudFormation
+Cấu hình thông tin xác thực và Region mặc định:
 
-Trong lab này, chúng ta sẽ dùng N.Virginia region (us-east-1).
+```bash
+aws configure
+# AWS Access Key ID:     <your key>
+# AWS Secret Access Key: <your secret>
+# Default region name:   ap-southeast-1
+# Default output format: json
 
-Để chuẩn bị cho môi trường làm workshop, chúng ta deploy CloudFormation template sau (click link): [PrivateLinkWorkshop ](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/quickcreate?templateURL=https://s3.us-east-1.amazonaws.com/reinvent-endpoints-builders-session/Nested.yaml&stackName=PLCloudSetup). Để nguyên các lựa chọn mặc định.
+aws sts get-caller-identity
+```
 
-![create stack](/images/5-Workshop/5.2-Prerequisite/create-stack1.png)
+#### 3. Tải mã nguồn và cài đặt thư viện
 
-+ Lựa chọn 2 mục acknowledgement 
-+ Chọn Create stack
+```bash
+git clone https://github.com/roseisred0-cell/log-sentinel.git logsentinel
+cd logsentinel
 
-![create stack](/images/5-Workshop/5.2-Prerequisite/create-stack2.png)
+python -m venv .venv
+# Linux / macOS
+source .venv/bin/activate
+# Windows (PowerShell)
+.venv\Scripts\Activate.ps1
 
-Quá trình triển khai CloudFormation cần khoảng 15 phút để hoàn thành.
+pip install -r requirements.txt -r requirements-dev.txt
+```
 
-![complete](/images/5-Workshop/5.2-Prerequisite/complete.png)
+Chạy bộ test tự động trước khi triển khai. Mọi test đều phải đạt. Có ba test được báo là `xfailed`: chúng được cố ý dùng để ghi lại các điểm yếu đã biết và dự kiến sẽ thất bại.
 
-+ 2 VPCs đã được tạo
+```bash
+python -m pytest -q
+```
 
-![vpcs](/images/5-Workshop/5.2-Prerequisite/vpcs.png)
+#### 4. Bootstrap CDK ở cả hai Region
 
-+ 3 EC2s đã được tạo
+LogSentinel triển khai phần lớn tài nguyên ở Singapore (`ap-southeast-1`). Web ACL của AWS WAF cho CloudFront phải được tạo ở N. Virginia (`us-east-1`), nên cần bootstrap cả hai Region:
 
-![EC2](/images/5-Workshop/5.2-Prerequisite/ec2.png)
+```bash
+ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+cdk bootstrap aws://$ACCOUNT_ID/ap-southeast-1 aws://$ACCOUNT_ID/us-east-1
+```
+
+![Stack CDKToolkit](/images/5-Workshop/5.2-Prerequiste/cdk-bootstrap.png)
+
+#### 5. Chuẩn bị bot Telegram
+
+1. Trong Telegram, mở cuộc trò chuyện với **@BotFather**, gửi `/newbot` và làm theo hướng dẫn. Lưu lại **bot token** được trả về.
+2. Gửi một tin nhắn bất kỳ cho bot mới.
+3. Mở `https://api.telegram.org/bot<BOT_TOKEN>/getUpdates` trên trình duyệt và sao chép giá trị `chat.id`. Đây là **chat ID** của bạn.
+
+{{% notice note %}}
+Hãy giữ bot token như mật khẩu. Bạn sẽ lưu nó trong AWS Secrets Manager ở mục 5.3.2, không bao giờ lưu trong mã nguồn.
+{{% /notice %}}
+
+#### 6. Chuẩn bị OpenAI API key (tùy chọn)
+
+Trợ lý AI trong SOC Console cần một OpenAI API key. Hãy tạo key trên trang quản lý của OpenAI platform và đặt giới hạn sử dụng hằng tháng ở đó. Nếu bỏ qua bước này, mọi thứ vẫn hoạt động, trừ nút "Ask AI".
+
+#### 7. Tìm địa chỉ IP công khai của bạn
+
+Dải IP của bạn được truyền vào stack dưới dạng `admin_cidr`. Các IP trong dải này **không bao giờ** bị khóa, nên bạn không thể tự khóa mình khỏi Console.
+
+```bash
+curl -s https://checkip.amazonaws.com
+# Ví dụ kết quả: 203.0.113.25  ->  admin_cidr = 203.0.113.25/32
+```
+
+{{% notice warning %}}
+Vì IP của bạn không bao giờ bị khóa, bạn phải chạy mô phỏng tấn công ở mục 5.5 từ một địa chỉ IP **khác** (ví dụ điểm phát Wi-Fi từ điện thoại hoặc một máy EC2 tạm thời). Nếu không, tấn công vẫn được phát hiện nhưng IP sẽ không bị khóa.
+{{% /notice %}}
